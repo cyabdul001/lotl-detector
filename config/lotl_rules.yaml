@@ -1,0 +1,38 @@
+lotl_binaries:
+- sh
+- bash
+- dash
+- zsh
+- python3
+- python
+- perl
+- curl
+- wget
+- powershell
+- pwsh
+- mshta
+- rundll32
+suspicious_parents:
+- nginx
+- apache2
+- httpd
+- soffice.bin
+- libreoffice
+- w3wp.exe
+- outlook.exe
+suspicious_patterns:
+- name: pipe_to_shell
+  regex: (curl|wget).*\|\s*(sh|bash|zsh|dash|python3?)
+  mitre: T1059.004 / T1105
+  weight: 45
+- name: encoded_or_decoded_payload
+  regex: (base64\s+-d|-enc(odedcommand)?|frombase64string)
+  mitre: T1027
+  weight: 35
+- name: inline_interpreter_exec
+  regex: python3?\s+-c\s+
+  mitre: T1059.006
+  weight: 25
+suspicious_parent_bonus: 25
+suppressed_commands:
+- python3 -m pytest
